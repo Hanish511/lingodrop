@@ -18,36 +18,47 @@ import com.lingodrop.server.dto.ChannelResponse;
 import com.lingodrop.server.dto.ChatMessageHistoryResponse;
 import com.lingodrop.server.dto.CreateChannelRequest;
 import com.lingodrop.server.service.ChannelService;
-
 import jakarta.validation.Valid;
 
-@RestController 
+@RestController
 @RequestMapping("/api/v1/channels")
 public class ChannelController {
 
     private final ChannelService channelService;
 
-    public ChannelController(ChannelService channelService){
+    public ChannelController(ChannelService channelService) {
         this.channelService = channelService;
     }
 
     @PostMapping
-    public ResponseEntity<ChannelResponse> createChannel(@Valid @RequestBody CreateChannelRequest request){
+    public ResponseEntity<ChannelResponse> createChannel(@Valid @RequestBody CreateChannelRequest request) {
         ChannelResponse response = channelService.createChannel(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping 
-    public ResponseEntity<List<ChannelResponse>> getPublicChannels(){
+    @PostMapping("/{channelId}/join")
+    public ResponseEntity<ChannelResponse> joinChannel(
+            @PathVariable UUID channelId,
+            @RequestParam UUID userId) {
+        ChannelResponse response = channelService.joinChannel(channelId, userId);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ChannelResponse>> getPublicChannels() {
         return ResponseEntity.ok(channelService.getPublicChannels());
+    }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<ChannelResponse>> getUserChannels(@PathVariable UUID userId) {
+        return ResponseEntity.ok(channelService.getUserJoinedChannels(userId));
     }
 
     @GetMapping("/{channelId}/messages")
     public ResponseEntity<Slice<ChatMessageHistoryResponse>> getChannelMessages(
-        @PathVariable UUID channelId,
-        @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "20") int size
-    ) {
+            @PathVariable UUID channelId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
         return ResponseEntity.ok(channelService.getChannelMessageHistory(channelId, page, size));
     }
 }

@@ -12,4 +12,6 @@ public interface ChannelMemberRepository extends JpaRepository<ChannelMember, Ch
 
     List<ChannelMember> findByIdChannelId(UUID channelId);
 
+    List<ChannelMember> findByIdUserId(UUID userId);
+
 }
