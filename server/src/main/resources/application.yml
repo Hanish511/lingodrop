@@ -16,3 +16,20 @@ spring:
 
     flyway:
         enabled: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      translationService:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 5
+        minimum-number-of-calls: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 5s
+        permitted-number-of-calls-in-half-open-state: 2
+
+lingodrop:
+  translation:
+    deepl:
+      base-url: ${DEEPL_BASE_URL:https://api-free.deepl.com}
+      api-key: ${DEEPL_API_KEY:dummy-key}

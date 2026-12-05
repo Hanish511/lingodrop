@@ -60,4 +60,18 @@ public class ChannelControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value("General"));
     }
+
+    @Test
+    void shouldJoinChannelViaInvite() throws Exception {
+        UUID channelId = UUID.randomUUID();
+        UUID userId = UUID.randomUUID();
+        when(channelService.joinChannel(channelId, userId)).thenReturn(
+                new ChannelResponse(channelId, "Secret Room", userId, true, OffsetDateTime.now())
+        );
+
+        mockMvc.perform(post("/api/v1/channels/" + channelId + "/join?userId=" + userId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Secret Room"))
+                .andExpect(jsonPath("$.isPrivate").value(true));
+    }
 }
