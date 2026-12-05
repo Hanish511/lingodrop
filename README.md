@@ -121,7 +121,7 @@ erDiagram
 
 | Component | Technology | Architectural Role |
 |---|---|---|
-| **Backend Framework** | Spring Boot 3.3.x (Java 17) | Core REST APIs, WebSocket STOMP broker, security |
+| **Backend Framework** | Spring Boot 4.1.2 (Java 17) | Core REST APIs, WebSocket STOMP broker, security |
 | **Persistence** | Spring Data JPA / Hibernate 6 | Relational mapping, composite keys (`@EmbeddedId`, `@MapsId`) |
 | **Schema Management** | Flyway Migrations | Version-controlled, zero-drift PostgreSQL DDL migrations |
 | **Fault Tolerance** | Resilience4j | Circuit breaker states (`CLOSED`, `OPEN`, `HALF_OPEN`), fallback methods |
